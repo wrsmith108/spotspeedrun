@@ -136,3 +136,27 @@ app.MapGet("/api/tasks", async (TaskDbContext db) =>
 ---
 *Last Updated: 2025-01-09 12:27 PST*
 *Version: 1.0.0*
+
+## Cloud Deployment Pattern
+[2025-09-09 21:33:00] - Implemented containerized cloud deployment using Fly.io
+
+**Pattern**: Container-based deployment with persistent storage
+**Implementation**:
+- Multi-stage Docker build for optimized .NET 8 deployment
+- Environment-based configuration (Development vs Production)
+- Persistent volume mounting for SQLite database storage
+- Dynamic port configuration based on environment
+- Health check endpoint for monitoring
+
+**Key Components**:
+- `Dockerfile`: Multi-stage build reducing image size from ~200MB to ~118MB
+- `fly.toml`: Fly.io configuration with volume mounts and health checks
+- `Program.cs`: Environment-aware Kestrel configuration
+- Volume: 1GB persistent storage mounted at `/app/data`
+
+**Benefits**:
+- Zero-downtime deployments with rolling updates
+- Automatic SSL/TLS termination
+- Global edge network for low latency
+- Persistent data storage for SQLite database
+- Easy scaling and monitoring through Fly.io dashboard

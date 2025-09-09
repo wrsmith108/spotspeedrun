@@ -74,3 +74,13 @@ TaskMaster is a full-stack task management application designed specifically for
 *Last Updated: 2025-01-09 12:26 PST*
 *Version: 1.0.0*
 *Status: Active Development*
+
+---
+
+## Updates
+
+[2025-09-09 21:33:00] - Deployed to Fly.io cloud platform
+- Live URL: https://taskmaster-workshop.fly.dev/
+- Containerized deployment with multi-stage Docker build
+- 1GB persistent volume for SQLite database storage
+- Automatic SSL/TLS termination and global edge network

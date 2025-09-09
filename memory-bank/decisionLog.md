@@ -137,3 +137,25 @@ Rationale:
 - Perfect for workshop/demo scenarios where API interaction is the focus
 - Swagger UI automatically updates with API changes
 Implementation: Enhanced Program.cs to enable Swagger UI in all environments, set as root route, added comprehensive endpoint documentation
+
+## Fly.io Deployment Decision
+[2025-09-09 21:32:00] - Deployed TaskMaster API to Fly.io cloud platform
+
+**Decision**: Deploy the TaskMaster application to Fly.io
+**Rationale**: 
+- Fly.io provides excellent support for containerized applications
+- Simple deployment process with fly CLI
+- Built-in support for persistent volumes for SQLite database
+- Free tier available for small applications
+- Global edge network for low latency
+
+**Implementation Details**:
+- Created Dockerfile with multi-stage build for optimized .NET 8 deployment
+- Configured fly.toml with appropriate settings for web service
+- Added 1GB persistent volume mounted at /app/data for SQLite persistence
+- Fixed port configuration issue by updating Program.cs to listen on port 8080 in production
+- Application accessible at: https://taskmaster-workshop.fly.dev/
+
+**Challenges Resolved**:
+- Initial .NET SDK version mismatch (project was targeting .NET 9.0, changed to 8.0)
+- Port configuration issue (app was hardcoded to listen on localhost:5123, updated to listen on all interfaces on port 8080 in production)
